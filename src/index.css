@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0f1e33;
+  --color-gold: #b8934a;
+  --color-cream: #f8f5ef;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+section { scroll-margin-top: 5rem; }
+
+/* TEAM SECTION STYLING */
+
+/* Shieldstone team carousel */
+.team-track {
+  animation: team-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+.team-carousel:hover .team-track {
+  animation-play-state: paused;
+}
+
+@keyframes team-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .team-track {
+    animation: none;
+  }
+}
