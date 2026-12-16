@@ -8,7 +8,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       className="fixed bottom-5 right-5 z-30 rounded-full bg-[#25D366] px-5 py-3 font-semibold text-navy shadow-lg hover:brightness-110"
     >
-      Chat With Our Rep
+      Live Chat
     </a>
   )
 }

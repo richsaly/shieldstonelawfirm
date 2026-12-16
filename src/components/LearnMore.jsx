@@ -237,7 +237,7 @@ export default function LearnMore({ onBack, onNavigate }) {
       </section>
 
       {/* CORE VALUES */}
-      <section id="our-values" className="bg-slate-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      {/* <section id="our-values" className="bg-slate-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-blue-700">
@@ -283,7 +283,7 @@ export default function LearnMore({ onBack, onNavigate }) {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* TRACK RECORD */}
       <section id="track-record" className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">

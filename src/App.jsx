@@ -27,6 +27,8 @@ import meImage from "./images/me.png";
 const heading = "font-serif text-3xl sm:text-4xl";
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   const [showLearnMore, setShowLearnMore] = useState(false);
 
   function handleLearnMoreNavigation(sectionId) {
@@ -90,56 +92,115 @@ export default function App() {
 
   return (
     <div className="bg-cream text-navy">
-      <Header />
+    <Header open={menuOpen} setOpen={setMenuOpen} />
       <main>
         {/* added new */}
-        <section
-          id="home"
-          className="bg-navy px-6 py-24 text-white sm:px-8 sm:py-32 lg:px-16"
-        >
-          <div className="mt-4 flex flex-col items-center justify-between gap-10 md:flex-row md:gap-12">
-            <div className="mx-auto max-w-6xl">
-             
-<p className="flex items-center gap-2 text-sm uppercase tracking-widest text-gold">
-  A Law firm in {firm.city}
-  <svg
-    className="h-10 w-10 shrink-0 animate-pulse text-blue-500 font-bold"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M5 2.5a1 1 0 0 1 1.55-.83l12.8 8.6a1 1 0 0 1-.32 1.8l-5.05 1.28 2.9 5.1a1 1 0 0 1-1.73.99l-2.9-5.1-3.55 3.8a1 1 0 0 1-1.7-.68V2.5Z" />
-  </svg>
-</p>
+        
+
+<section
+  id="home"
+  className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-navy px-5 py-24 text-center text-white sm:min-h-[85vh] sm:px-8 sm:py-32 lg:min-h-screen lg:px-16"
+  style={{
+    backgroundImage: `url(${aboutImage})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "no-repeat",
+  }}
+>
+  {/* Dark overlay */}
+  <div className="absolute inset-0 bg-navy/80 sm:bg-navy/75" />
+
+  {/* Hero content */}
+  <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
+
+    <h1 className="hero-title max-w-full text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
+      SHIELDSTONE
+    </h1>
+
+    <p className="mt-7 max-w-full italic font-serif text-base font-medium leading-relaxed tracking-[0.25em] text-slate-100 sm:text-xl md:text-2xl">
+      Law Firm, Nigeria, Africa
+    </p>
+
+    
+<section className="px-5 py-5 text-center sm:px-8 sm:py-20">
+  <h2 className="font-serif text-2xl font-bold uppercase tracking-widest text-slate-400 sm:text-3xl md:text-4xl">
+    Our Core Values
+  </h2>
+
+  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-5">
+    {["Stewardship", "Distinction", "Value Creation"].map(
+      (value, index) => (
+        <div key={value} className="flex items-center gap-x-3 sm:gap-x-5">
+          <p className="text-sm font-semibold uppercase tracking-wider text-slate-350 transition-colors duration-300 hover:text-blue-600 sm:text-base md:text-lg">
+            {value}
+          </p>
+
+          {index < 2 && (
+            <span
+              aria-hidden="true"
+              className="font-serif text-lg font-bold text-blue-600 sm:text-xl"
+            >
+              ||
+            </span>
+          )}
+        </div>
+      )
+    )}
+  </div>
+</section>
 
 
-              <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">
-                Clear legal advice || Steady representation.
-              </h1>
+    {/* Main CTA */}
+    <a
+      href="#booking"
+      onClick={() => setMenuOpen(false)}
+      className="mt-9 inline-flex items-center justify-center rounded-md bg-blue-600 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-navy sm:px-9 sm:text-base"
+    >
+      Book a Consultation
+    </a>
 
-              <p className="mt-6 max-w-xl text-lg text-slate-300">
-                {firm.name} advises individuals and businesses on the matters
-                that count.
-              </p>
+    {/* Animated navigation inside hero */}
+    <div
+      id="hero-navigation"
+      aria-hidden={!menuOpen}
+      className={`grid w-full transition-[grid-template-rows,opacity,margin] duration-500 ease-in-out ${
+        menuOpen
+          ? "mt-8 grid-rows-[1fr] opacity-100"
+          : "mt-0 grid-rows-[0fr] opacity-0"
+      }`}
+    >
+      <nav className="flex min-h-0 flex-wrap items-center justify-center gap-3 overflow-hidden">
+        {[
+          // ["Home", "#home"],
+          ["About", "#about"],
+          ["Practice Areas", "#practice"],
+          ["Our Team", "#team"],
+          ["Contact", "#contact"],
+        ].map(([label, href], index) => (
+          <a
+            key={href}
+            href={href}
+            tabIndex={menuOpen ? 0 : -1}
+            onClick={() => setMenuOpen(false)}
+            style={{
+              transitionDelay: menuOpen ? `${index * 60}ms` : "0ms",
+            }}
+            className={`rounded-md border border-white/25 bg-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:border-blue-400 hover:bg-blue-600 hover:text-white sm:px-6 sm:text-sm ${
+              menuOpen
+                ? "translate-y-0 opacity-100"
+                : "translate-y-3 opacity-0"
+            }`}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
 
-              <a
-                href="#booking"
-                className="mt-8 inline-block rounded bg-blue-600 px-6 py-3 font-semibold text-white hover:brightness-110"
-              >
-                Book a consultation
-              </a>
-            </div>
+  </div>
+</section>
 
-            {/* Hero Image */}
-            <div className="mt-2 w-full md:w-1/2">
-              <img
-                src={aboutImage}
-                alt="Shieldstone Law Firm"
-                className="h-[300px] w-full object-cover md:h-[450px]"
-              />
-            </div>
-          </div>
-        </section>
+
 
         {/* About Section */}
         <section
