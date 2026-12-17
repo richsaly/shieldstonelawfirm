@@ -28,8 +28,6 @@ import {
   MapPin,
 } from "lucide-react";
 
-
-
 import aboutImage from "./images/about.PNG";
 import laaw01Image from "./images/laaw01.png";
 import meImage from "./images/me.png";
@@ -54,6 +52,7 @@ export default function App() {
       });
     });
   }
+
   //  TEAM PART
   const teamMembers = [
     {
@@ -102,115 +101,111 @@ export default function App() {
 
   return (
     <div className="bg-cream text-navy">
-    <Header open={menuOpen} setOpen={setMenuOpen} />
+      <Header open={menuOpen} setOpen={setMenuOpen} />
       <main>
         {/* added new */}
-        
 
-<section
-  id="home"
-  className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-navy px-5 py-24 text-center text-white sm:min-h-[85vh] sm:px-8 sm:py-32 lg:min-h-screen lg:px-16"
-  style={{
-    backgroundImage: `url(${aboutImage})`,
-    backgroundSize: "cover",
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-  }}
->
-  {/* Dark overlay */}
-  <div className="absolute inset-0 bg-navy/80 sm:bg-navy/75" />
+        <section
+          id="home"
+          className="relative flex min-h-[75vh] items-center justify-center overflow-hidden bg-navy px-5 py-24 text-center text-white sm:min-h-[85vh] sm:px-8 sm:py-32 lg:min-h-screen lg:px-16"
+          style={{
+            backgroundImage: `url(${aboutImage})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        >
+          {/* Dark overlay */}
+          <div className="absolute inset-0 bg-navy/80 sm:bg-navy/75" />
 
-  {/* Hero content */}
-  <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
+          {/* Hero content */}
+          <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
+            <h1 className="hero-title max-w-full text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
+              SHIELDSTONE
+            </h1>
 
-    <h1 className="hero-title max-w-full text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl md:text-8xl lg:text-9xl">
-      SHIELDSTONE
-    </h1>
+            <p className="mt-7 max-w-full italic font-serif text-base font-medium leading-relaxed tracking-[0.25em] text-slate-100 sm:text-xl md:text-2xl">
+              Law Firm, Nigeria, Africa
+            </p>
 
-    <p className="mt-7 max-w-full italic font-serif text-base font-medium leading-relaxed tracking-[0.25em] text-slate-100 sm:text-xl md:text-2xl">
-      Law Firm, Nigeria, Africa
-    </p>
+            <section className="px-5 py-5 text-center sm:px-8 sm:py-20">
+              <h2 className="font-serif text-2xl font-bold uppercase tracking-widest text-slate-400 sm:text-3xl md:text-4xl">
+                Our Core Values
+              </h2>
 
-    
-<section className="px-5 py-5 text-center sm:px-8 sm:py-20">
-  <h2 className="font-serif text-2xl font-bold uppercase tracking-widest text-slate-400 sm:text-3xl md:text-4xl">
-    Our Core Values
-  </h2>
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-5">
+                {["Stewardship", "Distinction", "Value Creation"].map(
+                  (value, index) => (
+                    <div
+                      key={value}
+                      className="flex items-center gap-x-3 sm:gap-x-5"
+                    >
+                      <p className="text-sm font-semibold uppercase tracking-wider text-slate-350 transition-colors duration-300 hover:text-blue-600 sm:text-base md:text-lg">
+                        {value}
+                      </p>
 
-  <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-3 sm:gap-x-5">
-    {["Stewardship", "Distinction", "Value Creation"].map(
-      (value, index) => (
-        <div key={value} className="flex items-center gap-x-3 sm:gap-x-5">
-          <p className="text-sm font-semibold uppercase tracking-wider text-slate-350 transition-colors duration-300 hover:text-blue-600 sm:text-base md:text-lg">
-            {value}
-          </p>
+                      {index < 2 && (
+                        <span
+                          aria-hidden="true"
+                          className="font-serif text-lg font-bold text-blue-600 sm:text-xl"
+                        >
+                          ||
+                        </span>
+                      )}
+                    </div>
+                  ),
+                )}
+              </div>
+            </section>
 
-          {index < 2 && (
-            <span
-              aria-hidden="true"
-              className="font-serif text-lg font-bold text-blue-600 sm:text-xl"
+            {/* Main CTA */}
+            <a
+              href="#booking"
+              onClick={() => setMenuOpen(false)}
+              className="mt-9 inline-flex items-center justify-center rounded-md bg-blue-600 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-navy sm:px-9 sm:text-base"
             >
-              ||
-            </span>
-          )}
-        </div>
-      )
-    )}
-  </div>
-</section>
+              Book a Consultation
+            </a>
 
-
-    {/* Main CTA */}
-    <a
-      href="#booking"
-      onClick={() => setMenuOpen(false)}
-      className="mt-9 inline-flex items-center justify-center rounded-md bg-blue-600 px-7 py-4 text-sm font-bold uppercase tracking-wider text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-300 focus:ring-offset-2 focus:ring-offset-navy sm:px-9 sm:text-base"
-    >
-      Book a Consultation
-    </a>
-
-    {/* Animated navigation inside hero */}
-    <div
-      id="hero-navigation"
-      aria-hidden={!menuOpen}
-      className={`grid w-full transition-[grid-template-rows,opacity,margin] duration-500 ease-in-out ${
-        menuOpen
-          ? "mt-8 grid-rows-[1fr] opacity-100"
-          : "mt-0 grid-rows-[0fr] opacity-0"
-      }`}
-    >
-      <nav className="flex min-h-0 flex-wrap items-center justify-center gap-3 overflow-hidden">
-        {[
-          // ["Home", "#home"],
-          ["About", "#about"],
-          ["Practice Areas", "#practice"],
-          ["Our Team", "#team"],
-          ["Contact", "#contact"],
-        ].map(([label, href], index) => (
-          <a
-            key={href}
-            href={href}
-            tabIndex={menuOpen ? 0 : -1}
-            onClick={() => setMenuOpen(false)}
-            style={{
-              transitionDelay: menuOpen ? `${index * 60}ms` : "0ms",
-            }}
-            className={`rounded-md border border-white/25 bg-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:border-blue-400 hover:bg-blue-600 hover:text-white sm:px-6 sm:text-sm ${
-              menuOpen
-                ? "translate-y-0 opacity-100"
-                : "translate-y-3 opacity-0"
-            }`}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
-    </div>
-
-  </div>
-</section>
-
-
+            {/* Animated navigation inside hero */}
+            <div
+              id="hero-navigation"
+              aria-hidden={!menuOpen}
+              className={`grid w-full transition-[grid-template-rows,opacity,margin] duration-500 ease-in-out ${
+                menuOpen
+                  ? "mt-8 grid-rows-[1fr] opacity-100"
+                  : "mt-0 grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <nav className="flex min-h-0 flex-wrap items-center justify-center gap-3 overflow-hidden">
+                {[
+                  // ["Home", "#home"],
+                  ["About", "#about"],
+                  ["Practice Areas", "#practice"],
+                  ["Our Team", "#team"],
+                  ["Contact", "#contact"],
+                ].map(([label, href], index) => (
+                  <a
+                    key={href}
+                    href={href}
+                    tabIndex={menuOpen ? 0 : -1}
+                    onClick={() => setMenuOpen(false)}
+                    style={{
+                      transitionDelay: menuOpen ? `${index * 60}ms` : "0ms",
+                    }}
+                    className={`rounded-md border border-white/25 bg-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-300 hover:border-blue-400 hover:bg-blue-600 hover:text-white sm:px-6 sm:text-sm ${
+                      menuOpen
+                        ? "translate-y-0 opacity-100"
+                        : "translate-y-3 opacity-0"
+                    }`}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </section>
 
         {/* About Section */}
         <section
@@ -270,6 +265,113 @@ export default function App() {
           </div>
         </section>
 
+        {/* VISION & MISSION */}
+        <section className="bg-slate-50 px-5 py-20 sm:px-8 sm:py-24 lg:px-16">
+          <div className="mx-auto max-w-7xl">
+            {/* Section heading */}
+            <div className="mb-12 text-center sm:mb-16">
+              <h2 className="mt-3 font-serif text-3xl font-bold text-slate-900 sm:text-4xl md:text-5xl">
+                Guided by Vision. Driven by Purpose.
+              </h2>
+
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+                Our commitment to excellence, innovation, and practical legal
+                solutions defines how we serve our clients and shape the future
+                of legal practice.
+              </p>
+            </div>
+
+            {/* Vision and Mission cards */}
+            <div className="flex flex-col gap-7 md:flex-row md:items-stretch md:gap-8">
+              {/* Vision card */}
+              <div className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-200 hover:shadow-xl sm:p-10">
+                <div className="absolute left-0 top-0 h-1.5 w-full bg-blue-700" />
+
+                <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-50 text-blue-700 transition-colors duration-300 group-hover:bg-blue-700 group-hover:text-white">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+                  Our Aspiration
+                </p>
+
+                <h3 className="mt-3 font-serif text-2xl font-bold text-slate-900 sm:text-3xl">
+                  Our Vision
+                </h3>
+
+                <p className="mt-5 flex-1 text-base leading-8 text-slate-600 sm:text-lg">
+                  To be among the 1% of distinguished law firms, shaping the
+                  future of legal practice through sparkling excellence,
+                  innovation and value creation.
+                </p>
+
+                <div className="mt-8 h-px w-full bg-slate-100" />
+
+                <p className="mt-5 text-sm font-semibold tracking-wide text-blue-800">
+                  Excellence · Innovation · Value Creation
+                </p>
+              </div>
+
+              {/* Mission card */}
+              <div className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl bg-navy p-7 text-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl sm:p-10">
+                <div className="absolute left-0 top-0 h-1.5 w-full bg-blue-400" />
+
+                <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-xl bg-white/10 text-blue-300 transition-colors duration-300 group-hover:bg-blue-500 group-hover:text-white">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m8 12 3 3 5-6" />
+                  </svg>
+                </div>
+
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
+                  Our Commitment
+                </p>
+
+                <h3 className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl">
+                  Our Mission
+                </h3>
+
+                <p className="mt-5 flex-1 text-base leading-8 text-slate-200 sm:text-lg">
+                  To resolve legal challenges, protect interests and create
+                  value through intelligent thinking, precise execution and
+                  practical solutions.
+                </p>
+
+                <div className="mt-8 h-px w-full bg-white/15" />
+
+                <p className="mt-5 text-sm font-semibold tracking-wide text-blue-300">
+                  Intelligence · Precision · Practical Solutions
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* PRACTICE AREAS */}
         <section
           id="practice"
@@ -286,7 +388,6 @@ export default function App() {
                 Legal Excellence
               </span>
 
-
               <h2
                 className={`${heading} mt-5 font-bold leading-tight text-navy`}
               >
@@ -296,8 +397,8 @@ export default function App() {
                 </span>
               </h2>
 
-               <p className="text-2xl font-san-serif">
-                We handle legal areas of the following...
+              <p className="text-2xl font-san-serif">
+                We handle legal aspects of the following...
               </p>
 
               <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-blue-600" />
@@ -306,38 +407,29 @@ export default function App() {
             {/* Practice cards */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {practiceAreas.map((area, index) => {
-                // const icons = [
-                //   Scale,
-                //   BriefcaseBusiness,
-                //   ShieldCheck,
-                //   Landmark,
-                //   FileText,
-                //   Handshake,
-                // ];
-
-
-const icons = [
-  ArrowUpRight,
-  MapPin,
-  Mail,
-  Scale,              
-  ShieldCheck,        
-  Handshake,          
-  Landmark,          
-  FileText,          
-  Building2,          
-  House,              
-  Wallet,             
-  Vote,              
-  PiggyBank,         
-  Shield,             
-  Globe,              
-  Globe2,            
-  Copyright,          
-  Cpu,                
-  Landmark,           
-  BriefcaseBusiness,  
-];
+    
+                const icons = [
+                  ArrowUpRight,
+                  MapPin,
+                  Mail,
+                  Scale,
+                  ShieldCheck,
+                  Handshake,
+                  Landmark,
+                  FileText,
+                  Building2,
+                  House,
+                  Wallet,
+                  Vote,
+                  PiggyBank,
+                  Shield,
+                  Globe,
+                  Globe2,
+                  Copyright,
+                  Cpu,
+                  Landmark,
+                  BriefcaseBusiness,
+                ];
 
                 const Icon = icons[index % icons.length];
 
@@ -477,21 +569,19 @@ const icons = [
             </div>
           </div>
 
-         
-<p className="mt-3 pt-10 font-sans text-lg text-slate-600 sm:text-xl">
-  To meet with our legal team, Click -{" "}
-  <a
-    href={`https://wa.me/${firm.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
-      "Hello shieldstone group, i would like to know more about your legal team and structure"
-    )}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-block text-2xl font-bold text-blue-500 transition-all duration-300 hover:scale-105 hover:text-blue-700 hover:underline sm:text-3xl"
-  >
-    REQUEST LEGAL TEAM
-  </a>
-</p>
-
+          <p className="mt-3 pt-10 font-sans text-lg text-slate-600 sm:text-xl">
+            To meet with our legal team, Click -{" "}
+            <a
+              href={`https://wa.me/${firm.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                "Hello shieldstone group, i would like to know more about your legal team and structure",
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block text-2xl font-bold text-blue-500 transition-all duration-300 hover:scale-105 hover:text-blue-700 hover:underline sm:text-3xl"
+            >
+              REQUEST LEGAL TEAM
+            </a>
+          </p>
         </section>
 
         <Booking />
@@ -537,9 +627,7 @@ const icons = [
                     title="Facebook"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-600 hover:text-white"
                   >
-                 
-<span className="text-xl font-bold">f</span>
-
+                    <span className="text-xl font-bold">f</span>
                   </a>
 
                   {/* X */}
@@ -563,9 +651,7 @@ const icons = [
                     title="LinkedIn"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-600 hover:text-white"
                   >
-                   
-<span className="text-sm font-extrabold">in</span>
-
+                    <span className="text-sm font-extrabold">in</span>
                   </a>
 
                   {/* WhatsApp */}
@@ -577,9 +663,7 @@ const icons = [
                     title="WhatsApp"
                     className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-green-500 hover:bg-green-600 hover:text-white"
                   >
-                    
-<span className="text-lg font-bold">☏</span>
-
+                    <span className="text-lg font-bold">☏</span>
                   </a>
                 </div>
               </div>

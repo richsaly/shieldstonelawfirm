@@ -191,7 +191,7 @@ export default function LearnMore({ onBack, onNavigate }) {
       </section>
 
       {/* PURPOSE */}
-      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+      {/* <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
 
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-10">
@@ -234,7 +234,7 @@ export default function LearnMore({ onBack, onNavigate }) {
             </p>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CORE VALUES */}
       {/* <section id="our-values" className="bg-slate-50 px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
