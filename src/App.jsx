@@ -286,19 +286,18 @@ export default function App() {
                 Legal Excellence
               </span>
 
+
               <h2
                 className={`${heading} mt-5 font-bold leading-tight text-navy`}
               >
                 Our Practice Areas
-                <span className="mt-2 block text-blue-600">
-                  Strategic counsel. Practical solutions.
+                <span className="mt-2 italic block text-blue-600">
+                  Strategic Advice = Practical Solution.
                 </span>
               </h2>
 
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
-                We provide thoughtful legal guidance and strategic
-                representation to help individuals, businesses and institutions
-                protect their interests and move forward with confidence.
+               <p className="text-2xl font-san-serif">
+                We handle legal areas of the following...
               </p>
 
               <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-blue-600" />
