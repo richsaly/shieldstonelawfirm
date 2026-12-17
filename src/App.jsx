@@ -6,18 +6,28 @@ import { firm, practiceAreas } from "./config.js";
 import LearnMore from "./components/LearnMore.jsx";
 
 import {
-  Scale,
-  BriefcaseBusiness,
-  ShieldCheck,
-  Landmark,
-  FileText,
-  Handshake,
   ArrowUpRight,
-  MessageCircle,
-  MapPin,
+  Scale,
   Mail,
   Phone,
+  ShieldCheck,
+  Handshake,
+  Landmark,
+  FileText,
+  Building2,
+  House,
+  Wallet,
+  Vote,
+  PiggyBank,
+  Shield,
+  Globe,
+  Globe2,
+  Copyright,
+  Cpu,
+  BriefcaseBusiness,
+  MapPin,
 } from "lucide-react";
+
 
 
 import aboutImage from "./images/about.PNG";
@@ -297,14 +307,38 @@ export default function App() {
             {/* Practice cards */}
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {practiceAreas.map((area, index) => {
-                const icons = [
-                  Scale,
-                  BriefcaseBusiness,
-                  ShieldCheck,
-                  Landmark,
-                  FileText,
-                  Handshake,
-                ];
+                // const icons = [
+                //   Scale,
+                //   BriefcaseBusiness,
+                //   ShieldCheck,
+                //   Landmark,
+                //   FileText,
+                //   Handshake,
+                // ];
+
+
+const icons = [
+  ArrowUpRight,
+  MapPin,
+  Mail,
+  Scale,              
+  ShieldCheck,        
+  Handshake,          
+  Landmark,          
+  FileText,          
+  Building2,          
+  House,              
+  Wallet,             
+  Vote,              
+  PiggyBank,         
+  Shield,             
+  Globe,              
+  Globe2,            
+  Copyright,          
+  Cpu,                
+  Landmark,           
+  BriefcaseBusiness,  
+];
 
                 const Icon = icons[index % icons.length];
 
