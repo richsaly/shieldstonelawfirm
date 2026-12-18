@@ -84,11 +84,6 @@ ${formData.remarks || "No additional remarks."}
                 How Much More Do You Want to Know About Us?
               </h2>
 
-              <p className="mt-3 max-w-lg text-sm leading-6 text-slate-300 sm:text-base">
-                Tell us how much more you want to learn about us and our practice areas. Our team will be ready to
-                receive your enquiry through WhatsApp.
-              </p>
-
               {/* Close button */}
               <button
                 type="button"
