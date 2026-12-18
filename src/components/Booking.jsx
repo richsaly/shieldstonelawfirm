@@ -41,7 +41,7 @@ export default function Booking() {
             <input name="phone" type="tel" required className={field} />
           </label>
           <label className="sm:col-span-2">
-            Type of matter
+            Nature of matter
             <select name="area" className={field}>
               {practiceAreas.map((a) => (
                 <option key={a.title}>{a.title}</option>
@@ -93,7 +93,7 @@ export default function Booking() {
           </label>
 
           <button className="rounded bg-navy px-6 py-3 font-semibold text-white sm:col-span-2 hover:bg-blue-900 hover:shadow-lg transition-all duration-300 cursor-pointer">
-            Request booking on WhatsApp
+            Request booking 
           </button>
         </form>
       </div>

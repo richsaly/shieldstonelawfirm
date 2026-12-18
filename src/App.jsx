@@ -3,7 +3,8 @@ import Header from "./components/Header.jsx";
 import Booking from "./components/Booking.jsx";
 import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import { firm, practiceAreas } from "./config.js";
-import LearnMore from "./components/LearnMore.jsx";
+import EnquiryModal from "./components/EnquiryModal.jsx";
+// import LearnMore from "./components/LearnMore.jsx";
 
 import {
   ArrowUpRight,
@@ -249,15 +250,12 @@ export default function App() {
                 lasting value.
               </p>
 
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={() => setShowLearnMore(true)}
-                  className="rounded bg-navy px-6 py-3 font-semibold text-white transition-all duration-300 hover:bg-blue-900 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 cursor-pointer"
-                >
-                  Learn More About Us
-                </button>
-              </div>
+{/* work here */}
+              
+<div className="mt-6">
+  <EnquiryModal />
+</div>
+
             </div>
           </div>
           <div className="text-blue-500 text-4xl">
